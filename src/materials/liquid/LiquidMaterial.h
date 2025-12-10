@@ -61,13 +61,14 @@ class LiquidMaterial {
 public:
     // Constructor/destructor
     LiquidMaterial();
+    explicit LiquidMaterial(const MString& name);
     explicit LiquidMaterial(const LiquidPreset& preset);
     explicit LiquidMaterial(const LiquidProperties& properties);
     ~LiquidMaterial() = default;
 
-    // Non-copyable but movable
-    LiquidMaterial(const LiquidMaterial&) = delete;
-    LiquidMaterial& operator=(const LiquidMaterial&) = delete;
+    // Copyable for testing
+    LiquidMaterial(const LiquidMaterial& other);
+    LiquidMaterial& operator=(const LiquidMaterial& other);
     LiquidMaterial(LiquidMaterial&&) = default;
     LiquidMaterial& operator=(LiquidMaterial&&) = default;
 
@@ -167,6 +168,12 @@ public:
     // Debug
     MString toString() const;
     void print() const;
+
+    // Test-specific methods
+    const MString& getName() const { return m_name; }
+    bool applyPreset(const MString& presetName);
+    std::string serialize() const;
+    bool deserialize(const std::string& data);
 
 private:
     // Validation helpers

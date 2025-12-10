@@ -143,8 +143,8 @@ TEST_F(MaterialNodeTest, NodeDestruction) {
 
     // Verify:
     // - Memory is released
-    - No dangling references
-    - Resources are freed
+    // - No dangling references
+    // - Resources are freed
 
     SUCCEED();
 }

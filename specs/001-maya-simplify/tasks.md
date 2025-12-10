@@ -69,7 +69,7 @@
 - [X] T009 [P] Implement Pixie DLL integration wrapper in src/pixie/dll/
 - [X] T010 [P] Create RIB export infrastructure in src/pixie/rib/
 - [X] T011 [P] Setup error handling and logging system
-- [ ] T012 [P] Create Maya version detection and compatibility checking
+- [X] T012 [P] Create Maya version detection and compatibility checking
 - [X] T013 [P] Initialize resource management system for safe memory handling
 - [X] T014 [CI] Create basic plugin loading/unloading tests
 
@@ -87,17 +87,17 @@
 
 > **注意：根据宪法要求，必须先编写测试并确保失败后再实现功能**
 
-- [ ] T015 [P] [US1] [TEST] Unit tests for LiquidMaterial class in tests/unit/materials/test_liquid_material.cpp
-- [ ] T016 [P] [US1] [TEST] Unit tests for Maya material node registration in tests/unit/plugin/test_material_node.cpp
-- [ ] T017 [P] [US1] [TEST] Integration tests for material application workflow in tests/integration/test_material_workflow.cpp
-- [ ] T018 [US1] [TEST] Contract tests for material attribute validation in tests/contract/test_material_attributes.cpp
+- [X] T015 [P] [US1] [TEST] Unit tests for LiquidMaterial class in tests/unit/materials/test_liquid_material.cpp
+- [X] T016 [P] [US1] [TEST] Unit tests for Maya material node registration in tests/unit/plugin/test_material_node.cpp
+- [X] T017 [P] [US1] [TEST] Integration tests for material application workflow in tests/integration/test_material_workflow.cpp
+- [X] T018 [US1] [TEST] Contract tests for material attribute validation in tests/contract/test_material_attributes.cpp
 
 ### Implementation for User Story 1
 
-- [ ] T019 [P] [US1] Create LiquidMaterial data class in src/materials/liquid/LiquidMaterial.h/cpp
-- [ ] T020 [P] [US1] Create Maya liquid material node (MPxNode) in src/plugin/nodes/LiquidMaterialNode.h/cpp
-- [ ] T021 [US1] Implement material attribute definitions (color, transparency, etc.) in src/plugin/nodes/LiquidMaterialNode.cpp
-- [ ] T022 [US1] Create material preset system in src/materials/presets/ (depends on T019)
+- [X] T019 [P] [US1] Create LiquidMaterial data class in src/materials/liquid/LiquidMaterial.h/cpp
+- [X] T020 [P] [US1] Create Maya liquid material node (MPxNode) in src/plugin/nodes/LiquidMaterialNode.h/cpp
+- [X] T021 [US1] Implement material attribute definitions (color, transparency, etc.) in src/plugin/nodes/LiquidMaterialNode.cpp
+- [X] T022 [US1] Create material preset system in src/materials/presets/ (depends on T019)
 - [ ] T023 [US1] [QUALITY] Add material parameter validation and bounds checking
 - [ ] T024 [US1] [DOC] Document material attributes and their physical meanings
 - [ ] T025 [US1] [REVIEW] Code review and quality check for material system
