@@ -1,0 +1,28 @@
+# clang-format configuration for LiquidMaya project
+BasedOnStyle: Google
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+
+# Break braces before else
+BraceBreakingStyle: Attach
+
+# Allow short functions on single line
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+
+# Pointer alignment
+DerivePointerAlignment: false
+PointerAlignment: Left
+
+# Space before parentheses
+SpaceBeforeParens: ControlStatements
+
+# Line breaking
+BinPackArguments: false
+BinPackParameters: false
+
+# C++ specific
+Standard: c++17

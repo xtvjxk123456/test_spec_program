@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        maya-version: [2022, 2023, 2024]
+        build-type: [Debug, Release]
+        exclude:
+          # Exclude some combinations to reduce CI load
+          - os: ubuntu-latest
+            build-type: Debug
+          - os: windows-latest
+            maya-version: 2022
+            build-type: Debug
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup CMake
+      uses: jwlawson/actions-setup-cmake@v1.14
+      with:
+        cmake-version: '3.20.x'
+
+    - name: Setup Visual Studio (Windows)
+      if: matrix.os == 'windows-latest'
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x64
+
+    - name: Cache Maya SDK
+      id: cache-maya
+      uses: actions/cache@v3
+      with:
+        path: maya-sdk
+        key: maya-sdk-${{ matrix.os }}-${{ matrix.maya-version }}
+
+    - name: Download Pixie Renderer
+      run: |
+        if [ "$RUNNER_OS" == "Linux" ]; then
+          wget -q https://sourceforge.net/projects/pixie/files/Pixie/2.2.6/pixie-2.2.6.tar.gz
+          tar -xzf pixie-2.2.6.tar.gz
+          mkdir -p third_party/pixie
+          cp -r pixie-2.2.6/src third_party/pixie/
+          cp -r pixie-2.2.6/include third_party/pixie/
+          cp -r pixie-2.2.6/bin third_party/pixie/
+        elif [ "$RUNNER_OS" == "Windows" ]; then
+          # Windows users would need to provide Pixie binaries
+          mkdir -p third_party/pixie
+          echo "Pixie renderer setup skipped on Windows CI"
+        fi
+      shell: bash
+
+    - name: Configure CMake
+      run: |
+        cmake -B build \
+          -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} \
+          -DBUILD_MAYA${{ matrix.maya-version }}=ON \
+          -DBUILD_TESTS=ON
+      env:
+        MAYA${{ matrix.maya-version }}_ROOT_DIR: /opt/maya${{ matrix.maya-version }}
+
+    - name: Build
+      run: cmake --build build --config ${{ matrix.build-type }} --parallel
+
+    - name: Test
+      run: |
+        cd build
+        if [ "$RUNNER_OS" == "Linux" ]; then
+          ctest --output-on-failure
+        elif [ "$RUNNER_OS" == "Windows" ]; then
+          ctest -C ${{ matrix.build-type }} --output-on-failure
+        fi
+      shell: bash
+
+    - name: Upload coverage
+      if: matrix.build-type == 'Debug' && matrix.os == 'ubuntu-latest' && matrix.maya-version == '2024'
+      uses: codecov/codecov-action@v3
+      with:
+        file: build/coverage/coverage_filtered.info
+        flags: unittests
+        name: codecov-umbrella
+
+  code-quality:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install clang-format
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang-format
+
+    - name: Check code formatting
+      run: |
+        find src -name "*.cpp" -o -name "*.h" | xargs clang-format --dry-run --Werror
+
+    - name: Run cppcheck
+      run: |
+        sudo apt-get install -y cppcheck
+        cppcheck --enable=all --error-exitcode=1 --xml src 2> cppcheck-results.xml
+
+    - name: Upload cppcheck results
+      uses: actions/upload-artifact@v3
+      if: failure()
+      with:
+        name: cppcheck-results
+        path: cppcheck-results.xml

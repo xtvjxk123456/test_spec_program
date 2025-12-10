@@ -1,2 +1,67 @@
 .claude
 .specify
+
+# C++ build artifacts
+build/
+bin/
+obj/
+out/
+*.o
+*.so
+*.a
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.cmake
+
+# Maya specific
+*.melf
+*.ma*
+*.mb*
+
+# IDE files
+.vscode/
+.idea/
+*.vcxproj*
+*.sln
+*.vcxproj.filters
+*.user
+*.suo
+
+# OS files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+
+# Test results
+*.xml
+TestResults/
+coverage/
+*.gcda
+*.gcno
+*.lcov
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env*
+config.local.*
+
+# Pixie renderer temporary files
+*.rib
+*.tif
+*.exr
+*.tga
+*.hdr
+pixie_temp/
